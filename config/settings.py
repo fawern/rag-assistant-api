@@ -44,6 +44,9 @@ class Settings:
         self.api_version: str = config['api']['version']
         self.max_tokens: int = config['generation']['max_tokens']
         self.temperature: float = config['generation']['temperature']
+        self.text_prompt: str = config['prompts']['text_prompt']
+        self.image_prompt: str = config['prompts']['image_prompt']
+        self.image_keywords: list = config['context_detection']['image_keywords']
 
 
 settings = Settings()

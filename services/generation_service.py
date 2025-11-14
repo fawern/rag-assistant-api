@@ -6,6 +6,7 @@ import google.generativeai as genai
 from PIL import Image
 from tenacity import retry, stop_after_attempt, wait_exponential
 from services.retrieval_service import RetrievalResult
+from config.settings import settings
 
 logger = logging.getLogger(__name__)
 
@@ -31,18 +32,8 @@ def should_use_images(question: str) -> bool:
     """
     question_lower = question.lower()
     
-    # Keywords that indicate need for visual/image context
-    image_keywords = [
-        'weight', 'altitude', 'temperature', 'calculate', 'calculating',
-        'limit', 'performance', 'field length', 'pressure altitude',
-        'oat', 'climb limit', 'takeoff weight', 'landing weight',
-        'diagram', 'pattern', 'visual', 'scan', 'panel', 'chart',
-        'graph', 'layout', 'looking at', 'shown', 'depicted',
-        'flaps', 'runway', 'dry', 'wet',
-    ]
-    
-    # Check if question contains any image keywords
-    needs_images = any(keyword in question_lower for keyword in image_keywords)
+    # Check if question contains any image keywords from settings
+    needs_images = any(keyword in question_lower for keyword in settings.image_keywords)
     
     return needs_images
 
@@ -128,43 +119,12 @@ class GenerationService:
             Formatted prompt string
         """
         if use_images:
-            # Multimodal prompt
-            prompt = f"""You are a Boeing 737 technical assistant. Answer based ONLY on the page images shown.
-
-FOR TABLES:
-- Find correct row (check row label)
-- Find correct column (check column header)  
-- Read value at intersection - VERIFY it's the right cell
-- Apply multipliers: "(1000 KG)" means ×1000
-- Include units
-
-FOR DIAGRAMS:
-- Read legend first (what does each symbol mean?)
-- Find the area mentioned
-- Match symbol to legend
-
-ANSWER: Direct answer only. 1-2 sentences. Be precise with numbers and units.
-
-QUESTION: {query}
-
-Answer:"""
+            # Multimodal prompt from settings
+            prompt = settings.image_prompt.format(query=query)
         else:
-            # Text-only prompt
-            prompt = f"""You are a Boeing 737 technical assistant. Answer based ONLY on the context below.
-
-RULES:
-- Read carefully (watch for IF/WHEN/THEN, NOT, roles like PF/PNF)
-- Use ONLY information from context
-- Be concise: 1-2 sentences for facts, 2-3 for procedures
-- If info missing, say so clearly
-- Use exact manual terminology
-
-CONTEXT:
-{context}
-
-QUESTION: {query}
-
-Answer:"""
+            # Text-only prompt from settings
+            prompt = settings.text_prompt.format(context=context, query=query)
+        
         return prompt
     
     @retry(

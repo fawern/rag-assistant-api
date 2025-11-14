@@ -1,0 +1,38 @@
+# Gemini Model Configuration
+[gemini]
+model = "gemini-2.5-pro-preview-03-25"
+# model=gemini-2.0-flash-exp
+embedding_model = "models/gemini-embedding-001"
+# embedding_model=models/text-embedding-004
+# embedding_model=multimodalembedding@001
+embed_dim = 3072
+
+# Qdrant Vector Database Configuration
+[qdrant]
+host = "localhost"
+port = 6333
+collection_name = "boeing_737_manual"
+use_memory = false
+
+# Document Processing Configuration
+[document]
+pdf_path = "Boeing B737 Manual.pdf"
+chunk_size = 1700
+chunk_overlap = 360
+
+# Retrieval Configuration
+[retrieval]
+top_k_results = 2
+similarity_threshold = 0.7
+
+# API Configuration
+[api]
+host = "0.0.0.0"
+port = 8000
+title = "Boeing 737 Manual RAG API"
+version = "1.0.0"
+
+# Generation Configuration
+[generation]
+max_tokens = 2048
+temperature = 0.1

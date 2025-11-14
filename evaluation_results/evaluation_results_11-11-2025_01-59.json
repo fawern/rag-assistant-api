@@ -1,0 +1,253 @@
+{
+  "timestamp": "2025-11-11T01:59:41.775882",
+  "system_configuration": {
+    "llm_model": "gemini-2.0-flash-exp",
+    "embedding_model": "models/text-embedding-004",
+    "vector_database": "Qdrant",
+    "chunk_size": 1500,
+    "chunk_overlap": 225,
+    "top_k_results": 5,
+    "similarity_threshold": 0.6,
+    "api_url": "http://localhost:8000",
+    "collection_info": {
+      "name": "boeing_737_manual",
+      "vectors_count": null,
+      "points_count": 239,
+      "status": "green"
+    }
+  },
+  "metrics": {
+    "total_questions": 10,
+    "successful": 10,
+    "failed": 0,
+    "avg_page_precision": 0.342,
+    "avg_page_recall": 0.95,
+    "f1_score": 0.503,
+    "avg_response_time": 3.37
+  },
+  "results": [
+    {
+      "question_id": 1,
+      "question": "I'm calculating our takeoff weight for a dry runway. We're at 2,000 feet pressure altitude, and the OAT is 50°C. What's the climb limit weight ?",
+      "expected_answer": "Based on the data for a dry runway at 2,000 feet pressure altitude with an OAT of 50°C, the Climb Limit Weight is 52,200 kg.",
+      "generated_answer": "To determine the Climb Limit Weight, use the \"Takeoff Field & Climb Limit Weights - Dry Runway\" table, Flaps 5, at 2000 FT Pressure Altitude (Source 5). With a temperature of 50°C, the Climb Limit Weight is 54.5 (1000 KG).",
+      "expected_pages": [
+        83
+      ],
+      "retrieved_pages": [
+        104,
+        87,
+        86,
+        100,
+        83
+      ],
+      "correct_pages": [
+        83
+      ],
+      "page_precision": 0.2,
+      "page_recall": 1.0,
+      "response_time": 3.96,
+      "status": "success"
+    },
+    {
+      "question_id": 2,
+      "question": "We're doing a Flaps 15 takeoff. Remind me, what is the first flap selection we make during retraction, and at what speed?",
+      "expected_answer": "For a Flaps 15 takeoff, the first flap selection during retraction is Flaps 5, which you select at V2 + 15 knots.",
+      "generated_answer": "When performing a takeoff with Flaps 15, the first flap selection during retraction is Flaps 5, and this selection should be made at V2 + 15.",
+      "expected_pages": [
+        41
+      ],
+      "retrieved_pages": [
+        41,
+        1,
+        40,
+        54
+      ],
+      "correct_pages": [
+        41
+      ],
+      "page_precision": 0.25,
+      "page_recall": 1.0,
+      "response_time": 3.22,
+      "status": "success"
+    },
+    {
+      "question_id": 3,
+      "question": "We're planning a Flaps 40 landing on a wet runway at a 1,000-foot pressure altitude airport. If the wind-corrected field length is 1,600 meters, what is our field limit weight?",
+      "expected_answer": "For a Flaps 40 landing on a wet runway at 1,000 feet pressure altitude with a 1,600-meter wind-corrected field length, the field limit weight is 55,800 kg",
+      "generated_answer": "The provided context does not contain information for landing field limit weight on a wet runway. The landing performance table on page 99 provides field limit weight data for dry runways only. Therefore, I cannot determine the field limit weight for a wet runway.",
+      "expected_pages": [
+        99
+      ],
+      "retrieved_pages": [
+        99,
+        103,
+        85,
+        86,
+        104
+      ],
+      "correct_pages": [
+        99
+      ],
+      "page_precision": 0.2,
+      "page_recall": 1.0,
+      "response_time": 3.37,
+      "status": "success"
+    },
+    {
+      "question_id": 4,
+      "question": "Reviewing the standard takeoff profile: After we're airborne and get a positive rate of climb, what is the first action we take?",
+      "expected_answer": "After getting a positive rate of climb, the first action is to call for \"GEAR UP\". This is shown in both the \"Takeoff Procedure\" table and the \"Takeoff\" flight pattern diagram.",
+      "generated_answer": "When a positive rate of climb is indicated, the Pilot Flying (PF) calls \"GEAR UP\" and continues rotation to takeoff pitch attitude. The Pilot Not Flying (PNF) verifies the positive rate of climb and positions the landing gear lever UP.",
+      "expected_pages": [
+        39,
+        51
+      ],
+      "retrieved_pages": [
+        40,
+        37,
+        39
+      ],
+      "correct_pages": [
+        39
+      ],
+      "page_precision": 0.333,
+      "page_recall": 0.5,
+      "response_time": 3.35,
+      "status": "success"
+    },
+    {
+      "question_id": 5,
+      "question": "Looking at the panel scan responsibilities for when the aircraft is stationary, who is responsible for the forward aisle stand?",
+      "expected_answer": "Based on the \"Panel Scan Diagram\" for when the airplane is not moving under its own power, the Captain is responsible for the forward aisle stand (the area labeled with the number 6).",
+      "generated_answer": "The provided context does not contain information about which pilot is responsible for the forward aisle stand when the aircraft is stationary. The panel scan diagrams (Source 1) show the general area of responsibility, but do not specify responsibility for the forward aisle stand.",
+      "expected_pages": [
+        6
+      ],
+      "retrieved_pages": [
+        6,
+        7,
+        4
+      ],
+      "correct_pages": [
+        6
+      ],
+      "page_precision": 0.333,
+      "page_recall": 1.0,
+      "response_time": 3.61,
+      "status": "success"
+    },
+    {
+      "question_id": 6,
+      "question": "For a standard visual pattern, what three actions must be completed prior to turning base?",
+      "expected_answer": "According to the \"Visual Traffic Pattern\" diagram, the three actions to complete prior to turning base are:\nGear down\nFlaps 15 (landing flaps for 1 engine)\nArm speedbrake",
+      "generated_answer": "Prior to turning base in a standard visual pattern, the following actions must be completed:\n\n*   Gear down\n*   Flaps 15 (landing flaps for 1 engine)\n*   Arm speed brake",
+      "expected_pages": [
+        56
+      ],
+      "retrieved_pages": [
+        56
+      ],
+      "correct_pages": [
+        56
+      ],
+      "page_precision": 1.0,
+      "page_recall": 1.0,
+      "response_time": 3.03,
+      "status": "success"
+    },
+    {
+      "question_id": 7,
+      "question": "If the PF is making entries into the CDU during flight, what must the PF do prior to execution?",
+      "expected_answer": "Prior to execution, the Pilot Flying must verify the CDU entries made by the Pilot Not Flying.",
+      "generated_answer": "In flight, if the pilot flying (PF) is making control display unit (CDU) entries, the pilot not flying (PNF) must verify those entries prior to execution (Source 1).",
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        42,
+        4,
+        30,
+        45
+      ],
+      "correct_pages": [
+        5
+      ],
+      "page_precision": 0.2,
+      "page_recall": 1.0,
+      "response_time": 3.38,
+      "status": "success"
+    },
+    {
+      "question_id": 8,
+      "question": "I see an amber \"STAIRS OPER\" light illuminated on the forward attendant panel; what does that light indicate?",
+      "expected_answer": "That amber STAIRS OPER (Operating) light indicates that the airstair is in transit (i.e., currently extending or retracting).",
+      "generated_answer": "The illuminated (amber) \"STAIRS OPER\" light indicates the airstair is in transit.",
+      "expected_pages": [
+        126
+      ],
+      "retrieved_pages": [
+        126,
+        122,
+        127,
+        115,
+        120
+      ],
+      "correct_pages": [
+        126
+      ],
+      "page_precision": 0.2,
+      "page_recall": 1.0,
+      "response_time": 3.19,
+      "status": "success"
+    },
+    {
+      "question_id": 9,
+      "question": "We've just completed the engine start. What is the correct configuration for the ISOLATION VALVE switch during the After Start Procedure?",
+      "expected_answer": "During the After Start Procedure, the ISOLATION VALVE switch should be set to AUTO.",
+      "generated_answer": "During the After Start Procedure, the ISOLATION VALVE switch should be set to AUTO.",
+      "expected_pages": [
+        35
+      ],
+      "retrieved_pages": [
+        35,
+        33,
+        50,
+        49,
+        32
+      ],
+      "correct_pages": [
+        35
+      ],
+      "page_precision": 0.2,
+      "page_recall": 1.0,
+      "response_time": 3.02,
+      "status": "success"
+    },
+    {
+      "question_id": 10,
+      "question": "During the Descent and Approach procedure, what action is taken with the AUTO BRAKE select switch , and what is the Pilot Flying's final action regarding the autobrake system during the Landing Roll procedure?",
+      "expected_answer": "Here are the autobrake actions for those two phases of flight:\nDescent and Approach Procedure\nDuring the Descent and Approach Procedure, you set the AUTO BRAKE select switch to the desired brake setting.\n\nLanding Roll Procedure\nThe Pilot Flying's final action regarding the autobrake system is to disarm the autobrake prior to reaching taxi speed.",
+      "generated_answer": "During the Descent and Approach procedure, the Pilot Flying sets the AUTO BRAKE select switch to the desired brake setting (Source 3).\n\nDuring the Landing Roll procedure, the Pilot Flying disarms the autobrake prior to taxi speed (Source 1).",
+      "expected_pages": [
+        43,
+        47
+      ],
+      "retrieved_pages": [
+        47,
+        45,
+        43,
+        48
+      ],
+      "correct_pages": [
+        43,
+        47
+      ],
+      "page_precision": 0.5,
+      "page_recall": 1.0,
+      "response_time": 3.61,
+      "status": "success"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "timestamp": "2025-11-12T23:39:55.579214",
+  "system_configuration": {
+    "llm_model": "gemini-2.0-flash-exp",
+    "embedding_model": "models/gemini-embedding-001",
+    "vector_database": "Qdrant",
+    "chunk_size": 1700,
+    "chunk_overlap": 360,
+    "top_k_results": 2,
+    "similarity_threshold": 0.7,
+    "api_url": "http://localhost:8000",
+    "collection_info": {
+      "name": "boeing_737_manual",
+      "vectors_count": null,
+      "points_count": 232,
+      "status": "green"
+    }
+  },
+  "metrics": {
+    "total_questions": 1,
+    "successful": 1,
+    "failed": 0,
+    "avg_page_precision": 0.5,
+    "avg_page_recall": 1.0,
+    "f1_score": 0.667,
+    "avg_response_time": 3.18
+  },
+  "results": [
+    {
+      "question_id": 1,
+      "question": "Looking at the panel scan responsibilities for when the aircraft is stationary, who is responsible for the forward aisle stand?",
+      "expected_answer": "Based on the \"Panel Scan Diagram\" for when the airplane is not moving under its own power, the Captain is responsible for the forward aisle stand (the area labeled with the number 6).",
+      "generated_answer": "Based on Source 1 - Page 6, when the airplane is not moving under its own power, the First Officer is responsible for the forward aisle stand.",
+      "expected_pages": [
+        6
+      ],
+      "retrieved_pages": [
+        6,
+        7
+      ],
+      "page_scores": {
+        "6": 0.7292531177446301,
+        "7": 0.715710197181646
+      },
+      "correct_pages": [
+        6
+      ],
+      "page_precision": 0.5,
+      "page_recall": 1.0,
+      "response_time": 3.18,
+      "status": "success"
+    }
+  ]
+}

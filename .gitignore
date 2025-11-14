@@ -1,3 +1,6 @@
 .env
 __pycache__/
 .venv/
+
+page_images/
+qdrant_storage/

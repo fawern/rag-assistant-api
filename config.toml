@@ -61,7 +61,7 @@ FOR TABLES:
 - Find correct row (check row label)
 - Find correct column (check column header)  
 - Read value at intersection - VERIFY it's the right cell
-- Apply multipliers: "(1000 KG)" means ×1000
+- Apply multipliers: "(1000 KG)" means multiply by 1000
 - Include units
 
 FOR DIAGRAMS:

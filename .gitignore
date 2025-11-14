@@ -4,3 +4,6 @@ __pycache__/
 
 page_images/
 qdrant_storage/
+
+rag_service.log
+initialization.log

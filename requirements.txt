@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+google-generativeai
+qdrant-client
+PyPDF2
+PyMuPDF
+Pillow
+python-dotenv
+tenacity
+tqdm
+tomli
+python-multipart
+

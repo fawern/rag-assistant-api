@@ -167,6 +167,8 @@ python main.py
 
 The server will start on `http://localhost:8000` by default.
 
+For detailed API documentation with code examples, see [API_REFERENCE.md](API_REFERENCE.md).
+
 ### API Endpoints
 
 **POST /query**
@@ -199,6 +201,8 @@ Check service status and database information.
 **GET /docs**
 
 Interactive API documentation (Swagger UI).
+
+For complete API documentation with detailed examples, see [API_REFERENCE.md](API_REFERENCE.md).
 
 ### Example Queries
 

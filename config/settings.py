@@ -1,7 +1,11 @@
 from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings
-import tomllib
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 
 class APIKeySettings(BaseSettings):
     gemini_api_key: str = Field(env='GEMINI_API_KEY')

@@ -12,4 +12,5 @@ tenacity
 tqdm
 tomli
 python-multipart
+requests
 
